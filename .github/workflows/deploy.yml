@@ -12,26 +12,28 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./app # <--- Указываем, что работаем в папке app
     steps:
       - name: Checkout
-        uses: actions/checkout@v4     
-      
-      - name: Unzip game files
-        run: unzip -o *.zip
-      
+        uses: actions/checkout@v4
+        
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          
       - name: Install dependencies
         run: npm install
+        
       - name: Build
         run: npm run build
+        
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./app/dist # <--- Указываем, что готовые файлы лежат в app/dist
 
   deploy:
     environment:
